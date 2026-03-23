@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Doubts</title>
+    <style>
+        body {
+            background: #020617;
+            color: #fff;
+            font-family: 'Segoe UI', sans-serif;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .doubt-card {
+            background: rgba(255,255,255,.08);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        .doubt-card.pending {
+            border-left: 4px solid #fbbf24;
+        }
+        .doubt-card.replied {
+            border-left: 4px solid #4ade80;
+            opacity: 0.8;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+        .badge-pending { background: #fbbf24; color: #000; }
+        .badge-replied { background: #4ade80; color: #000; }
+        .btn-reply {
+            background: #38bdf8;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>❓ Student Doubts</h2>
+        
+        {% if doubts %}
+            {% for doubt in doubts %}
+            <div class="doubt-card {{ doubt.status|lower }}">
+                <span class="badge badge-{{ doubt.status|lower }}">{{ doubt.status }}</span>
+                <p><strong>{{ doubt.department }} | Year {{ doubt.year }}</strong> - Subject: {{ doubt.subject }}</p>
+                <p style="margin-top: 10px;">{{ doubt.doubt }}</p>
+                <small>Asked on: {{ doubt.created_at[:10] if doubt.created_at else 'Recently' }}</small>
+                
+                {% if doubt.status == 'Pending' %}
+                <div>
+                    <a href="{{ url_for('teacher.reply_doubt', doubt_id=doubt.id) }}" class="btn-reply">Reply to Doubt →</a>
+                </div>
+                {% elif doubt.reply %}
+                <p style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,.05); border-radius: 8px;">
+                    <strong>Your Reply:</strong> {{ doubt.reply }}
+                </p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>No doubts found. Students haven't asked any questions yet.</p>
+        {% endif %}
+        
+        <a href="{{ url_for('teacher.teacher_dashboard') }}" style="display: inline-block; margin-top: 20px; color: #38bdf8;">← Back to Dashboard</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details - {{ student.username }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+        }
+        
+        .card-header h2 {
+            margin-bottom: 5px;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .info-item {
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        
+        .info-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .marks-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .marks-table th {
+            background: #f8f9fa;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .marks-table td {
+            padding: 12px;
+            border-top: 1px solid #dee2e6;
+        }
+        
+        .btn-back {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #6c757d;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .risk-low { color: #28a745; }
+        .risk-medium { color: #ffc107; }
+        .risk-high { color: #dc3545; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h2>Parent Dashboard</h2>
+        <div class="nav-links">
+            <a href="{{ url_for('parent.parent_dashboard') }}">← Back to Dashboard</a>
+            <a href="{{ url_for('auth.logout') }}">Logout</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <a href="{{ url_for('parent.parent_dashboard') }}" class="btn-back">← Back to Children</a>
+        
+        <div class="card">
+            <div class="card-header">
+                <h2>{{ student.username }}</h2>
+                <p>Student Academic Performance Report</p>
+            </div>
+            <div class="card-body">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Department</div>
+                        <div class="info-value">{{ student.department or 'Not Set' }}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Year</div>
+                        <div class="info-value">{{ student.year or 'Not Set' }}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Section</div>
+                        <div class="info-value">{{ student.section or 'Not Set' }}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Current CGPA</div>
+                        <div class="info-value">{{ "%.2f"|format(student.cgpa|default(0)) }}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Risk Level</div>
+                        <div class="info-value risk-{{ student.risk_level|lower|default('medium') }}">
+                            {{ student.risk_level|default('Medium') }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h3>📊 Academic Performance</h3>
+            </div>
+            <div class="card-body">
+                {% if marks %}
+                <table class="marks-table">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Marks (%)</th>
+                            <th>Semester</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for mark in marks %}
+                        <tr>
+                            <td>{{ mark.subject }}</td>
+                            <td>{{ mark.marks }}%</td>
+                            <td>Semester {{ mark.semester }}</td>
+                            <td>{{ mark.created_at[:10] if mark.created_at else 'N/A' }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p style="text-align: center; padding: 40px; color: #666;">
+                    No marks recorded yet for this student.
+                </p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

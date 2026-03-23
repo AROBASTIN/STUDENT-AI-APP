@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Profile</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; }
+        h1 { color: #333; }
+        .info { margin: 15px 0; padding: 10px; background: #f8f9fa; border-radius: 5px; }
+        .btn { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #667eea; color: white; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Student Profile</h1>
+        <div class="info"><strong>Username:</strong> {{ session.get('username') }}</div>
+        <div class="info"><strong>Student ID:</strong> {{ session.get('user_id') }}</div>
+        <div class="info"><strong>Email:</strong> student@example.com</div>
+        <a href="{{ url_for('student.dashboard') }}" class="btn">Back to Dashboard</a>
+    </div>
+</body>
+</html>

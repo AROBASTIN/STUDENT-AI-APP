@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Analysis</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #020617, #0f172a);
+      color: white;
+      font-family: "Segoe UI", sans-serif;
+      padding: 20px;
+    }
+
+    h2 { text-align:center; margin-bottom:20px; }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      animation: fadeUp 0.5s ease;
+    }
+
+    .highlight { font-size: 26px; font-weight: bold; }
+
+    .warn { color:#facc15; }
+    .good { color:#22c55e; }
+    .bad { color:#ef4444; }
+
+    ul { list-style:none; padding-left:0; }
+    li { padding:6px 0; }
+
+    a { color:#38bdf8; text-decoration:none; }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(20px); }
+      to { opacity:1; transform:translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>📊 Study Analysis</h2>
+
+<div class="card">
+  <h3>🔥 Study Streak</h3>
+  <div class="highlight">{{ streak }} days</div>
+  <p class="{% if streak>=3 %}good{% else %}warn{% endif %}">{{ warning }}</p>
+</div>
+
+<div class="card">
+  <h3>📅 Today</h3>
+  <p>Total Study: <strong>{{ today_time }} mins</strong></p>
+</div>
+
+<div class="card">
+  <h3>📆 Last 7 Days</h3>
+  <p>Total Study: <strong>{{ week_time }} mins</strong></p>
+</div>
+
+<div class="card">
+  <h3>📚 Subject-wise Time</h3>
+  <ul>
+    {% for subject, time in subject_times %}
+      <li>{{ subject }} – {{ time }} mins</li>
+    {% endfor %}
+  </ul>
+</div>
+
+<div class="card">
+  <h3>😵 Hard Topics Insight</h3>
+  {% if hard_topics %}
+    <ul>
+      {% for subject, count in hard_topics %}
+        <li class="bad">{{ subject }} – {{ count }} hard topics</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="good">No repeated hard topics 🎉</p>
+  {% endif %}
+</div>
+
+<a href="/dashboard">← Back to Dashboard</a>
+
+</body>
+</html>

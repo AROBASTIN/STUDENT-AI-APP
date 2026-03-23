@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Targets</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+background:linear-gradient(135deg,#020617,#0f172a);
+color:#fff;
+font-family:Segoe UI,sans-serif;
+padding:20px;
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+.card{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(12px);
+border-radius:16px;
+padding:16px;
+margin-bottom:16px;
+}
+
+.title{
+font-size:18px;
+font-weight:bold;
+margin-bottom:6px;
+}
+
+.date{
+font-size:13px;
+opacity:.7;
+margin-bottom:10px;
+}
+
+.status{
+font-weight:bold;
+}
+
+.done{color:#22c55e;}
+.pending{color:#facc15;}
+
+.bar{
+height:8px;
+background:#334155;
+border-radius:8px;
+overflow:hidden;
+margin-top:10px;
+margin-bottom:10px;
+}
+
+.fill{
+height:100%;
+background:linear-gradient(90deg,#38bdf8,#a855f7);
+}
+
+.actions{
+margin-top:20px;
+text-align:center;
+}
+
+a{
+color:#38bdf8;
+text-decoration:none;
+margin:0 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>🎯 Your Targets</h2>
+
+{% if goals and goals|length > 0 %}
+
+{% for g in goals %}
+
+<div class="card">
+
+<div class="title">{{ g.goal_name }}</div>
+
+<div class="date">
+Target Date: {{ g.target_date }}
+</div>
+
+<div class="status">
+Status:
+{% if g.status == "Achieved" %}
+<span class="done">{{ g.status }}</span>
+{% else %}
+<span class="pending">{{ g.status }}</span>
+{% endif %}
+</div>
+
+<div class="bar">
+<div class="fill" data-progress="{{ g.progress }}"></div>
+</div>
+
+<div class="effort">
+Effort needed: {{ g.effort_needed }}
+</div>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<div class="card">
+No targets added yet.
+</div>
+
+{% endif %}
+
+<div class="actions">
+<a href="/add-goal">➕ Add Goal</a>
+|
+<a href="/dashboard">← Back to Dashboard</a>
+</div>
+
+</body>
+</html>

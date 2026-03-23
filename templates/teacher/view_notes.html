@@ -1,0 +1,19 @@
+<h2>📄 Notes</h2>
+
+{% for n in notes %}
+  <div class="card">
+    <strong>{{ n[1] }}</strong><br>
+
+    {% if n[2] %}
+      <a href="/uploads/notes/{{ n[2] }}" target="_blank">📥 Download File</a><br>
+    {% endif %}
+
+    {% if n[3] %}
+      <a href="{{ n[3] }}" target="_blank">🔗 Open Link</a><br>
+    {% endif %}
+
+    <small>Uploaded on {{ n[4] }}</small>
+  </div>
+{% endfor %}
+
+<a href="/teacher/notes">← Back</a>

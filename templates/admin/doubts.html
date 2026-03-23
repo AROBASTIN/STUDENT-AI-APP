@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin – Doubt Monitoring</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body{background:#020617;color:#fff;font-family:Segoe UI;padding:20px}
+    .card{background:rgba(255,255,255,.08);border-radius:16px;padding:14px;margin-bottom:14px}
+    .pending{color:#facc15}
+    .done{color:#22c55e}
+  </style>
+</head>
+<body>
+
+<h2>❓ Anonymous Doubt Monitoring</h2>
+
+{% for s,q,t,st,r in doubts %}
+<div class="card">
+  <strong>Student:</strong> {{ s }} <br>
+  <strong>Question:</strong> {{ q }} <br>
+  <strong>Teacher:</strong> {{ t }} <br>
+
+  <strong>Status:</strong>
+  <span class="{{ 'done' if st=='Replied' else 'pending' }}">
+    {{ st }}
+  </span><br>
+
+  {% if r %}
+    <strong>Reply:</strong> {{ r }}
+  {% else %}
+    <em>No reply yet</em>
+  {% endif %}
+</div>
+{% endfor %}
+
+<a href="/admin/dashboard">← Back</a>
+
+</body>
+</html>

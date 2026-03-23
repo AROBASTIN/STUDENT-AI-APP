@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Doubts</title>
+</head>
+<body>
+
+<h2>❓ My Anonymous Doubts</h2>
+
+{% for d in doubts %}
+  <div class="card">
+    <strong>Subject:</strong> {{ d[0] }}<br><br>
+    <strong>My Doubt:</strong><br>
+    {{ d[1] }}<br><br>
+
+    <strong>Status:</strong> {{ d[3] }}<br><br>
+
+    {% if d[3] == "Replied" %}
+      <strong>Teacher Reply:</strong><br>
+      {{ d[2] }}
+    {% else %}
+      <em>Waiting for teacher reply...</em>
+    {% endif %}
+  </div>
+{% endfor %}
+
+<a href="/dashboard">← Back</a>
+
+</body>
+</html>

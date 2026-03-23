@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            font-family: 'Segoe UI', sans-serif;
+            padding: 20px;
+            color: white;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header { margin-bottom: 30px; }
+        h1 { font-size: 32px; color: #38bdf8; }
+        .children-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .child-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 20px;
+            transition: 0.3s;
+        }
+        .child-card:hover {
+            background: rgba(56,189,248,0.2);
+            transform: translateY(-5px);
+        }
+        .risk-low { color: #10b981; }
+        .risk-medium { color: #f59e0b; }
+        .risk-high { color: #ef4444; }
+        .btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 15px;
+            background: #38bdf8;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .logout-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #ef4444;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👨‍👩‍👦 Parent Dashboard</h1>
+            <p>Welcome, {{ session.get('username') }}!</p>
+        </div>
+        
+        {% if children %}
+        <h2>Your Children</h2>
+        <div class="children-grid">
+            {% for child in children %}
+            <div class="child-card">
+                <h3>{{ child.username }}</h3>
+                <p>Department: {{ child.department or 'Not Set' }}</p>
+                <p>Year: {{ child.year or 'Not Set' }} | Section: {{ child.section or 'Not Set' }}</p>
+                <p>CGPA: {{ "%.2f"|format(child.cgpa|default(0)) }}</p>
+                <p>Risk Level: <span class="risk-{{ child.risk_level|lower }}">{{ child.risk_level|default('Medium') }}</span></p>
+                <a href="{{ url_for('parent.view_student', student_id=child.id) }}" class="btn">View Details →</a>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p>No children linked to your account yet. Please contact the administrator.</p>
+        {% endif %}
+        
+        <a href="{{ url_for('auth.logout') }}" class="logout-btn">Logout</a>
+    </div>
+</body>
+</html>

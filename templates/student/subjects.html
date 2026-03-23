@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Subjects | Student Career Guidance</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #020617, #0f172a);
+      color: white;
+      font-family: "Segoe UI", sans-serif;
+      padding: 20px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      text-align: center;
+      animation: fadeDown 0.6s ease;
+    }
+
+    .list {
+      max-width: 500px;
+      margin: auto;
+    }
+
+    .item {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      animation: fadeUp 0.6s ease;
+    }
+
+    .subject {
+      font-size: 16px;
+    }
+
+    .marks {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .good { color: #22c55e; }
+    .avg { color: #facc15; }
+    .bad { color: #ef4444; }
+
+    a {
+      display: block;
+      text-align: center;
+      margin-top: 30px;
+      color: #38bdf8;
+      text-decoration: none;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>📚 Subject-wise Marks</h2>
+
+<div class="list">
+  {% for subject, mark in subjects %}
+    <div class="item">
+      <div class="subject">{{ subject }}</div>
+
+      {% if mark >= 70 %}
+        <div class="marks good">{{ mark }}</div>
+      {% elif mark >= 50 %}
+        <div class="marks avg">{{ mark }}</div>
+      {% else %}
+        <div class="marks bad">{{ mark }}</div>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>
+
+<a href="/dashboard">← Back to Dashboard</a>
+
+</body>
+</html>
+

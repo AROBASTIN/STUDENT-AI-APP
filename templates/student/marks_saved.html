@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Marks Saved</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .box {
+            background: #1e293b;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            animation: pop 0.6s ease;
+        }
+        a {
+            display: inline-block;
+            margin: 15px;
+            padding: 12px 24px;
+            background: #22c55e;
+            color: black;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        .dash {
+            background: #38bdf8;
+        }
+        @keyframes pop {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>✅ Marks Saved Successfully</h2>
+        <p>What do you want to do next?</p>
+
+        <a href="/add-marks">➕ Add Another Subject</a>
+        <a href="/dashboard" class="dash">📊 Go to Dashboard</a>
+    </div>
+</body>
+</html>

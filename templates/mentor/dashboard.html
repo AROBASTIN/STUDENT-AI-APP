@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mentor Dashboard</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            font-family: 'Segoe UI', sans-serif;
+            padding: 20px;
+            color: white;
+        }
+        .container { max-width: 800px; margin: 0 auto; text-align: center; }
+        .card { background: rgba(255,255,255,0.1); padding: 30px; border-radius: 10px; margin: 20px 0; }
+        .btn { display: inline-block; padding: 10px 20px; background: #a855f7; color: white; text-decoration: none; border-radius: 5px; margin-top: 20px; }
+        .logout { background: #ef4444; }
+        .mentee-list { text-align: left; margin-top: 20px; }
+        .mentee { padding: 10px; background: rgba(255,255,255,0.05); margin: 5px 0; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>👤 Mentor Dashboard</h1>
+        <div class="card">
+            <h2>Welcome, {{ session.get('username') }}!</h2>
+            <p>Your Mentees:</p>
+            <div class="mentee-list">
+                {% for mentee in mentees %}
+                <div class="mentee">{{ mentee.username }} - {{ mentee.department }}</div>
+                {% else %}
+                <div class="mentee">No mentees assigned yet</div>
+                {% endfor %}
+            </div>
+        </div>
+        <a href="{{ url_for('auth.logout') }}" class="btn logout">Logout</a>
+    </div>
+</body>
+</html>
